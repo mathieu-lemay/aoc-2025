@@ -162,6 +162,23 @@ where
 
 impl<T> Grid<T>
 where
+    T: Default + Clone,
+{
+    pub fn new(w: usize, h: usize) -> Self {
+        let row: Vec<T> = (0..w).map(|_| T::default()).collect();
+
+        let values: Vec<Vec<T>> = (0..h).map(|_| row.to_vec()).collect();
+
+        Self {
+            width: w,
+            height: h,
+            values,
+        }
+    }
+}
+
+impl<T> Grid<T>
+where
     T: TryFrom<char>,
 {
     #[tracing::instrument(skip_all)]
